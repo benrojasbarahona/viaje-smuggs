@@ -69,11 +69,14 @@
       .x-del:hover { color: var(--text-primary); background: var(--hover-wash); }
       .x-card .x-del { align-self: flex-end; margin: -4px -8px -8px 0; }
       .x-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-      .x-form input[type=text] { flex: 1 1 160px; min-width: 0; min-height: 36px; padding: 6px 12px; font: var(--type-small); color: var(--text-primary); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); border-radius: var(--r-m); width: auto; height: auto; }
+      .x-form input[type=text], .x-form input[type=tel], .x-form input[type=email] { flex: 1 1 160px; min-width: 0; min-height: 36px; padding: 6px 12px; font: var(--type-small); color: var(--text-primary); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); border-radius: var(--r-m); width: auto; height: auto; }
       .x-form .x-ok { min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-small); cursor: pointer; }
       .x-form .x-cancel { min-height: 36px; padding: 0 10px; border: 0; background: transparent; color: var(--text-secondary); font: var(--type-small); cursor: pointer; }
       .x-col .x-form { background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); border-radius: var(--r-m); padding: 10px; margin: 0; }
       .x-wish__price { font: var(--type-small); color: var(--text-secondary); flex: none; }
+      #contacts li { display: flex; align-items: center; gap: 8px; }
+      #contacts li > span { flex: 1; min-width: 0; }
+      #contacts small { display: block; color: var(--text-secondary); }
       .x-empty { font: var(--type-small); color: var(--text-tertiary); padding: 8px 0; }
     </style>
   </head>
@@ -501,8 +504,9 @@
         <section class="section" id="contactos" data-nav="Contactos">
           <div class="head">
             <h2>Contactos útiles en el camino.</h2>
+            <p class="head__sub">Agrega otros con (+): nombre, descripción, teléfono y correo.</p>
           </div>
-          <div class="cards">
+          <div class="cards" id="contacts">
             <div>
               <h3>Montreal</h3>
               <ul>

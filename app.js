@@ -233,3 +233,61 @@
     progress();
   })();
 })();
+
+// ---------- Contactos ----------
+(function () {
+  var KEY = "smuggs-contacts";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+  function store(fn) { var S = load(); S.custom = S.custom || {}; fn(S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  var root = document.getElementById("contacts");
+  if (!root) return;
+  root.querySelectorAll(":scope > div").forEach(function (box, gi) {
+    var ul = box.querySelector("ul"); var listId = "contacts" + gi;
+    function makeItem(c) {
+      var li = el("li"); var main = el("span");
+      main.appendChild(el("strong", null, c.name));
+      if (c.desc) main.appendChild(document.createTextNode(" · " + c.desc));
+      if (c.tel || c.mail) {
+        var sm = el("small");
+        if (c.tel) { var a = el("a", "link", c.tel); a.href = "tel:" + c.tel.replace(/[^0-9+]/g, ""); sm.appendChild(a); }
+        if (c.tel && c.mail) sm.appendChild(document.createTextNode(" · "));
+        if (c.mail) { var m = el("a", "link", c.mail); m.href = "mailto:" + c.mail; sm.appendChild(m); }
+        main.appendChild(sm);
+      }
+      li.appendChild(main);
+      var del = el("button", "x-del", "×"); del.type = "button"; del.title = "Quitar"; del.setAttribute("aria-label", "Quitar " + c.name);
+      del.addEventListener("click", function () {
+        store(function (S) { S.custom[listId] = (S.custom[listId] || []).filter(function (x) { return x.id !== c.id; }); });
+        li.remove();
+      });
+      li.appendChild(del); ul.appendChild(li);
+    }
+    ((load().custom || {})[listId] || []).forEach(makeItem);
+    var btn = el("button", "x-add", "+ Agregar"); btn.type = "button"; btn.setAttribute("aria-label", "Agregar contacto");
+    box.appendChild(btn);
+    var form = null;
+    btn.addEventListener("click", function () {
+      if (form) { form.querySelector("input").focus(); return; }
+      form = el("form", "x-form");
+      var fields = [["Nombre", "text"], ["Descripción (opcional)", "text"], ["Teléfono (opcional)", "tel"], ["Correo (opcional)", "email"]].map(function (f) {
+        var i = el("input"); i.type = f[1]; i.placeholder = f[0]; i.setAttribute("aria-label", f[0]); form.appendChild(i); return i;
+      });
+      var ok = el("button", "x-ok", "Agregar"); ok.type = "submit";
+      var no = el("button", "x-cancel", "Cancelar"); no.type = "button";
+      form.appendChild(ok); form.appendChild(no);
+      function close() { form.remove(); form = null; btn.focus(); }
+      no.addEventListener("click", close);
+      form.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = fields.map(function (i) { return i.value.trim(); });
+        if (!v[0]) { fields[0].focus(); return; }
+        var c = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: v[0], desc: v[1], tel: v[2], mail: v[3] };
+        store(function (S) { (S.custom[listId] = S.custom[listId] || []).push(c); });
+        makeItem(c); fields.forEach(function (i) { i.value = ""; }); fields[0].focus();
+      });
+      box.insertBefore(form, btn); fields[0].focus();
+    });
+  });
+})();
