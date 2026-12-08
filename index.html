@@ -51,6 +51,30 @@
       .x-docs__name small { display: block; font: var(--type-small); color: var(--text-secondary); }
       .x-docs input:checked ~ .x-docs__name { text-decoration: line-through; color: var(--text-secondary); }
       .x-docs label > .chip, .x-docs label > .pill { flex: none; }
+
+      .x-select { font: var(--type-small); color: var(--text-primary); background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); border-radius: var(--r-pill); padding: 6px 28px 6px 12px; min-height: 36px; flex: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+        background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+      .x-select[data-done="1"] { color: var(--text-secondary); background-color: var(--fill-tertiary); }
+      .x-select[data-tone="todo"] { border-color: var(--text-primary); }
+      .x-docs li { display: flex; align-items: center; gap: 12px; }
+      .x-docs li > label { flex: 1; min-width: 0; }
+      .x-pack li { display: flex; align-items: center; gap: 8px; }
+      .x-pack li > label { flex: 1; min-width: 0; }
+      .x-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px; margin-top: 8px; border: 1px dashed var(--stroke-primary); border-radius: var(--r-pill); background: transparent; color: var(--text-secondary); font: var(--type-small); cursor: pointer; }
+      .x-add:hover { color: var(--text-primary); background: var(--hover-wash); }
+      .x-add--round { width: 32px; height: 32px; min-height: 32px; padding: 0; margin: 0; font-size: 18px; line-height: 1; }
+      .x-col__head { align-items: center; }
+      .x-col__head .x-col__right { display: inline-flex; align-items: center; gap: 8px; }
+      .x-del { flex: none; width: 32px; height: 32px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-tertiary); font-size: 18px; line-height: 1; cursor: pointer; }
+      .x-del:hover { color: var(--text-primary); background: var(--hover-wash); }
+      .x-card .x-del { align-self: flex-end; margin: -4px -8px -8px 0; }
+      .x-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .x-form input[type=text] { flex: 1 1 160px; min-width: 0; min-height: 36px; padding: 6px 12px; font: var(--type-small); color: var(--text-primary); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); border-radius: var(--r-m); width: auto; height: auto; }
+      .x-form .x-ok { min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-small); cursor: pointer; }
+      .x-form .x-cancel { min-height: 36px; padding: 0 10px; border: 0; background: transparent; color: var(--text-secondary); font: var(--type-small); cursor: pointer; }
+      .x-col .x-form { background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); border-radius: var(--r-m); padding: 10px; margin: 0; }
+      .x-wish__price { font: var(--type-small); color: var(--text-secondary); flex: none; }
+      .x-empty { font: var(--type-small); color: var(--text-tertiary); padding: 8px 0; }
     </style>
   </head>
   <body>
@@ -124,7 +148,6 @@
             <p class="callout__lead">
               <strong>Pregunta primero a Smuggs HR.</strong> Sam McDowell (smcdowell@smuggs.com) puede tener transporte para participantes J-1. Si no, comparte taxi con Lucas Benites, que también llega.
             </p>
-            <a class="btn" data-hark-action="email-smuggs-hr">Escribir a Smuggs HR</a>
             <a class="link" href="mailto:smcdowell@smuggs.com">smcdowell@smuggs.com</a>
           </aside>
         </section>
@@ -318,7 +341,7 @@
           <div class="head">
             <p class="head__eyebrow">Por urgencia · al dom 6 dic 2026</p>
             <h2>Pendientes: lo próximo arriba, lo hecho a la derecha.</h2>
-            <p class="head__sub">Marca una tarjeta y pasa a «Hecho»; desmárcala y vuelve a su lugar. Las marcas se borran al recargar.</p>
+            <p class="head__sub">Marca una tarjeta y pasa a «Hecho»; desmárcala y vuelve a su lugar. Con (+) agregas tarjetas. Todo se guarda en este navegador.</p>
           </div>
           <div class="x-kanban" id="kanban">
             <div class="x-col" data-col="todo">
@@ -328,13 +351,11 @@
                   <label><input type="checkbox" /><span class="x-card__title">Reservar traslado Burlington → resort</span></label>
                   <p class="x-card__meta"><span class="chip">Para el sáb 12 dic</span></p>
                   <p class="x-card__detail">Burlington Taxi 802-448-2038, unos US$115; ve si lo compartes con Lucas.</p>
-                  <p class="x-card__actions"><a class="btn" data-hark-action="book-transfer">Reservar con Hark</a></p>
                 </li>
                 <li class="x-card" data-order="8">
                   <label><input type="checkbox" /><span class="x-card__title">Avisar llegada a Sam McDowell</span></label>
                   <p class="x-card__meta"><span class="chip">Antes de viajar</span></p>
                   <p class="x-card__detail">Sáb 12: Greyhound a Burlington 10:55, al resort cerca del mediodía · smcdowell@smuggs.com</p>
-                  <p class="x-card__actions"><a class="btn" data-hark-action="email-smuggs-hr">Escribir con Hark</a></p>
                 </li>
                 <li class="x-card" data-order="9">
                   <label><input type="checkbox" /><span class="x-card__title">Imprimir los documentos</span></label>
@@ -399,7 +420,7 @@
         <section class="section" id="documentos" data-nav="Documentos">
           <div class="head">
             <h2>Documentos: qué imprimir y qué llevar en el celular</h2>
-            <p class="head__sub">Todavía no hay nada impreso.</p>
+            <p class="head__sub">Cambia el estado de cada uno en su lista. Con (+) agregas otros.</p>
           </div>
 
           <p class="x-progress" id="docs-progress" aria-live="polite"></p>
@@ -407,42 +428,42 @@
             <h3 class="x-subhead">Llevar en la mano (original)</h3>
             <p class="fineprint">En la mochila de mano, nunca en la maleta despachada. Se muestra en ambas fronteras.</p>
             <ul class="x-docs">
-              <li><label><input type="checkbox" /><span class="x-docs__name">Pasaporte con visa J-1<small>Vigente al menos 6 meses más · para Canadá y EE.UU.</small></span><span class="pill">Tengo</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Efectivo<small>Monedas CAD para el bus 747 y USD para el taxi</small></span><span class="chip">Falta</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Pasaporte con visa J-1<small>Vigente al menos 6 meses más · para Canadá y EE.UU.</small></span></label><select class="x-select" data-default="Tengo" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Efectivo<small>Monedas CAD para el bus 747 y USD para el taxi</small></span></label><select class="x-select" data-default="Falta" aria-label="Estado"></select></li>
             </ul>
 
             <h3 class="x-subhead">Imprimir</h3>
             <p class="fineprint">Todavía no hay nada impreso. En una carpeta en la mochila de mano.</p>
             <ul class="x-docs">
-              <li><label><input type="checkbox" /><span class="x-docs__name">DS-2019 original, firmado<small>CIEE · imprimir y firmar (Benjamín) · para el control CBP</small></span><span class="chip chip--solid">Falta imprimir</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Recibo de pago SEVIS I-901<small>Con tu número de confirmación · para el control CBP</small></span><span class="chip">Falta imprimir</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Oferta Sodexo Live! y colocación CIEE<small>Participant Returning Offer · «Placement Completed» · Food &amp; Beverage assistant, US$15.50/h con propinas, 40 h/semana mín., 14 dic 2026 – 1 abr 2027, housing sí · contacto Troy Bellot, troy.bellot@sodexo.com</small></span><span class="chip">Falta imprimir</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Tarjeta o certificado del seguro CIEE<small>Aetna · con tu número de miembro · cubre 9 dic 2026 – 5 may 2027</small></span><span class="chip">Falta imprimir</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Itinerario Air Canada AC53<small>Con tu código de reserva · Air Canada pide llevarlo al check-in</small></span><span class="chip">Falta imprimir</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Pasaje Greyhound<small>Montréal → Burlington, sáb 12 dic 08:00</small></span><span class="chip">Falta imprimir</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Recetas y carta del médico en inglés<small>Para tus remedios · se piden al doctor el mié 9 dic</small></span><span class="chip">Falta imprimir</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">DS-2019 original, firmado<small>CIEE · imprimir y firmar (Benjamín) · para el control CBP</small></span></label><select class="x-select" data-default="Falta imprimir" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Recibo de pago SEVIS I-901<small>Con tu número de confirmación · para el control CBP</small></span></label><select class="x-select" data-default="Falta imprimir" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Oferta Sodexo Live! y colocación CIEE<small>Participant Returning Offer · «Placement Completed» · Food &amp; Beverage assistant, US$15.50/h con propinas, 40 h/semana mín., 14 dic 2026 – 1 abr 2027, housing sí · contacto Troy Bellot, troy.bellot@sodexo.com</small></span></label><select class="x-select" data-default="Falta imprimir" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Tarjeta o certificado del seguro CIEE<small>Aetna · con tu número de miembro · cubre 9 dic 2026 – 5 may 2027</small></span></label><select class="x-select" data-default="Falta imprimir" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Itinerario Air Canada AC53<small>Con tu código de reserva · Air Canada pide llevarlo al check-in</small></span></label><select class="x-select" data-default="Falta imprimir" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Pasaje Greyhound<small>Montréal → Burlington, sáb 12 dic 08:00</small></span></label><select class="x-select" data-default="Falta imprimir" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Recetas y carta del médico en inglés<small>Para tus remedios · se piden al doctor el mié 9 dic</small></span></label><select class="x-select" data-default="Falta imprimir" aria-label="Estado"></select></li>
             </ul>
 
             <h3 class="x-subhead">En el celular</h3>
             <p class="fineprint">Y respaldado en Google Drive.</p>
             <ul class="x-docs">
-              <li><label><input type="checkbox" /><span class="x-docs__name">PDF de todo lo impreso</span><span class="chip">Falta</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Confirmación del I-94<small>USD 30 · al entrar, verifica que diga J-1 y «D/S»</small></span><span class="chip">Falta</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Tarjeta de embarque Air Canada<small>Sale del check-in online del jue 10</small></span><span class="chip">Falta</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Reserva Samesun Montreal<small>Confirmación en tu app de Airbnb</small></span><span class="pill">Tengo</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Troy Bellot, Sodexo<small>Oficina <a class="link" href="tel:+18026441014">802-644-1014</a> · móvil <a class="link" href="tel:+16143236381">614-323-6381</a></small></span><span class="pill">Tengo</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Nora McGarty, RRHH Sodexo<small><a class="link" href="mailto:Nora.Mcgarty@sodexo.com">Nora.Mcgarty@sodexo.com</a></small></span><span class="pill">Tengo</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">CIEE 24/7<small><a class="link" href="tel:+12075534000">207-553-4000</a></small></span><span class="pill">Tengo</span></label></li>
-              <li><label><input type="checkbox" /><span class="x-docs__name">Seguro CIEE<small><a class="link" href="tel:+18882686245">1-888-268-6245</a></small></span><span class="pill">Tengo</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">PDF de todo lo impreso</span></label><select class="x-select" data-default="Falta" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Confirmación del I-94<small>USD 30 · al entrar, verifica que diga J-1 y «D/S»</small></span></label><select class="x-select" data-default="Falta" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Tarjeta de embarque Air Canada<small>Sale del check-in online del jue 10</small></span></label><select class="x-select" data-default="Falta" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Reserva Samesun Montreal<small>Confirmación en tu app de Airbnb</small></span></label><select class="x-select" data-default="Tengo" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Troy Bellot, Sodexo<small>Oficina <a class="link" href="tel:+18026441014">802-644-1014</a> · móvil <a class="link" href="tel:+16143236381">614-323-6381</a></small></span></label><select class="x-select" data-default="Tengo" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Nora McGarty, RRHH Sodexo<small><a class="link" href="mailto:Nora.Mcgarty@sodexo.com">Nora.Mcgarty@sodexo.com</a></small></span></label><select class="x-select" data-default="Tengo" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">CIEE 24/7<small><a class="link" href="tel:+12075534000">207-553-4000</a></small></span></label><select class="x-select" data-default="Tengo" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Seguro CIEE<small><a class="link" href="tel:+18882686245">1-888-268-6245</a></small></span></label><select class="x-select" data-default="Tengo" aria-label="Estado"></select></li>
             </ul>
 
             <h3 class="x-subhead">Ya listo / no hace falta llevar</h3>
             <p class="fineprint">Nada que imprimir ni mostrar.</p>
             <ul class="x-docs">
-              <li><label><input type="checkbox" checked /><span class="x-docs__name">eTA de Canadá<small>Válida hasta dic 2031 · ligada a tu pasaporte · correo de aprobación a mano</small></span><span class="pill">Aprobado</span></label></li>
-              <li><label><input type="checkbox" checked /><span class="x-docs__name">Comprobante de pago de la visa<small>Solo era para la entrevista</small></span><span class="pill">No hace falta</span></label></li>
-              <li><label><input type="checkbox" checked /><span class="x-docs__name">Instrucciones de la cita consular<small>Solo eran para la entrevista</small></span><span class="pill">No hace falta</span></label></li>
-              <li><label><input type="checkbox" checked /><span class="x-docs__name">Confirmación DS-160<small>Solo era para la entrevista</small></span><span class="pill">No hace falta</span></label></li>
+              <li><label><input type="checkbox" checked /><span class="x-docs__name">eTA de Canadá<small>Válida hasta dic 2031 · ligada a tu pasaporte · correo de aprobación a mano</small></span></label><select class="x-select" data-default="Aprobado" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" checked /><span class="x-docs__name">Comprobante de pago de la visa<small>Solo era para la entrevista</small></span></label><select class="x-select" data-default="No hace falta" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" checked /><span class="x-docs__name">Instrucciones de la cita consular<small>Solo eran para la entrevista</small></span></label><select class="x-select" data-default="No hace falta" aria-label="Estado"></select></li>
+              <li><label><input type="checkbox" checked /><span class="x-docs__name">Confirmación DS-160<small>Solo era para la entrevista</small></span></label><select class="x-select" data-default="No hace falta" aria-label="Estado"></select></li>
             </ul>
           </div>
 
@@ -455,6 +476,24 @@
                 <div class="row"><dt>Equipaje de mano</dt><dd>55×40×23 cm</dd></div>
                 <div class="row"><dt>Artículo personal</dt><dd>43×33×16 cm</dd></div>
               </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="deseos" data-nav="Deseos">
+          <div class="head">
+            <h2>Lista de deseos para la temporada.</h2>
+            <p class="head__sub">Lo que quieres comprar o hacer en Vermont. Agrega con (+), marca lo comprado.</p>
+          </div>
+          <p class="x-progress" id="wish-progress" aria-live="polite"></p>
+          <div class="cards" id="wish">
+            <div>
+              <h3>Para comprar</h3>
+              <ul class="x-pack x-wish" data-list="wish-buy"></ul>
+            </div>
+            <div>
+              <h3>Para hacer</h3>
+              <ul class="x-pack x-wish" data-list="wish-do"></ul>
             </div>
           </div>
         </section>
@@ -489,7 +528,7 @@
         </section>
       </main>
       <footer class="foot">
-        <p>Página privada por defecto; Benjamín puede hacerla compartible. Horarios según las reservas de Air Canada, Airbnb y Greyhound.</p>
+        <p>Lo que marques y agregues se guarda en este navegador. Horarios según las reservas de Air Canada, Airbnb y Greyhound.</p>
         <nav aria-label="Volver a las secciones" data-auto></nav>
         <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"
           ><span class="hark-mark"></span><span>built by hark</span></a
@@ -497,78 +536,6 @@
       </footer>
     </div>
     <script src="hark.js"></script>
-    <script>
-      (function () {
-        var boxes = document.querySelectorAll("#pack input[type=checkbox]");
-        var out = document.getElementById("pack-progress");
-        var key = "smuggs-maleta";
-        var saved = [];
-        try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
-        function update() {
-          var done = [];
-          boxes.forEach(function (b, i) { if (b.checked) done.push(i); });
-          out.textContent = done.length + " de " + boxes.length + " listos";
-          try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {}
-        }
-        boxes.forEach(function (b, i) {
-          b.checked = saved.indexOf(i) !== -1;
-          b.addEventListener("change", update);
-        });
-        update();
-      })();
-
-      (function () {
-        var board = document.getElementById("kanban");
-        var lists = {};
-        board.querySelectorAll(".x-col").forEach(function (col) {
-          lists[col.dataset.col] = col.querySelector(".x-cards");
-        });
-        function counts() {
-          board.querySelectorAll(".x-col").forEach(function (col) {
-            col.querySelector(".x-col__count").textContent = col.querySelectorAll(".x-card").length;
-          });
-        }
-        function place(card, list) {
-          var order = +card.dataset.order;
-          var next = Array.prototype.find.call(list.children, function (c) { return +c.dataset.order > order; });
-          list.insertBefore(card, next || null);
-        }
-        var kKey = "smuggs-kanban", kSaved = [];
-        try { kSaved = JSON.parse(localStorage.getItem(kKey) || "[]"); } catch (e) {}
-        var cards = board.querySelectorAll(".x-card");
-        function kSave() {
-          var done = [];
-          cards.forEach(function (c, i) { if (c.querySelector("input").checked) done.push(i); });
-          try { localStorage.setItem(kKey, JSON.stringify(done)); } catch (e) {}
-        }
-        cards.forEach(function (card, i) {
-          var home = card.closest(".x-col").dataset.col;
-          var box = card.querySelector("input");
-          function apply() {
-            card.classList.toggle("is-checked", box.checked);
-            if (home !== "done") place(card, box.checked ? lists.done : lists[home]);
-          }
-          if (kSaved.indexOf(i) !== -1) { box.checked = true; apply(); }
-          box.addEventListener("change", function () {
-            apply(); counts(); kSave();
-            box.focus();
-          });
-        });
-        counts();
-
-        var docs = document.querySelectorAll("#docs input[type=checkbox]");
-        var out = document.getElementById("docs-progress");
-        var dKey = "smuggs-docs", dSaved = [];
-        try { dSaved = JSON.parse(localStorage.getItem(dKey) || "[]"); } catch (e) {}
-        function docsUpdate() {
-          var n = 0, done = [];
-          docs.forEach(function (b, i) { if (b.checked) { n++; done.push(i); } });
-          out.textContent = n + " de " + docs.length + " listos";
-          try { localStorage.setItem(dKey, JSON.stringify(done)); } catch (e) {}
-        }
-        docs.forEach(function (b, i) { b.checked = dSaved.indexOf(i) !== -1; b.addEventListener("change", docsUpdate); });
-        docsUpdate();
-      })();
-    </script>
+    <script src="app.js"></script>
   </body>
 </html>
