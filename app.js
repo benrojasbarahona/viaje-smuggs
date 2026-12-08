@@ -50,6 +50,27 @@
     b.type = "button"; b.setAttribute("aria-label", label); b.title = label;
     return b;
   }
+  // Built-in items: remove (hidden, restorable)
+  function builtinDel(node, key, label, after) {
+    if (S.removed[key]) { node.remove(); return true; }
+    node.appendChild(delButton(label, function () {
+      if (!confirm("¿Eliminar «" + label + "»?")) return;
+      S.removed[key] = true; save(); node.remove(); if (after) after(); restoreBtn();
+    }));
+    return false;
+  }
+  function restoreBtn() {
+    var b = document.getElementById("x-restore");
+    var n = Object.keys(S.removed).filter(function (k) { return S.removed[k]; }).length;
+    if (!n) { if (b) b.remove(); return; }
+    if (!b) {
+      b = el("button", "x-add"); b.id = "x-restore"; b.type = "button";
+      b.style.cssText = "display:block;margin:24px auto";
+      b.addEventListener("click", function () { if (confirm("¿Restaurar los elementos eliminados?")) { S.removed = {}; save(); location.reload(); } });
+      (document.querySelector("main") || document.body).appendChild(b);
+    }
+    b.textContent = "Restaurar eliminados (" + n + ")";
+  }
   function delButton(label, onDel) {
     var b = el("button", "x-del", "×"); b.type = "button"; b.setAttribute("aria-label", "Quitar " + label); b.title = "Quitar";
     b.addEventListener("click", onDel); return b;
@@ -95,7 +116,10 @@
     }
     lists.forEach(function (ul, li_i) {
       var listId = ul.dataset.list || (prefix + "list" + li_i);
-      ul.querySelectorAll(":scope > li").forEach(function (li) { wire(li, prefix + idx); idx++; });
+      ul.querySelectorAll(":scope > li").forEach(function (li) {
+        var k = prefix + idx; idx++;
+        if (!builtinDel(li, k, (li.textContent || "").trim(), function () { progress(); })) wire(li, k);
+      });
       customs(listId).forEach(function (item) { makeItem(ul, item, listId); });
       var btn = addButton("Agregar a " + (ul.parentNode.querySelector("h3") || {}).textContent);
       ul.parentNode.appendChild(btn);
@@ -139,7 +163,10 @@
       apply();
       box.addEventListener("change", function () { apply(); counts(); S.checked[key] = box.checked; save(); box.focus(); });
     }
-    board.querySelectorAll(".x-card").forEach(function (card, i) { wire(card, "k:" + i, card.closest(".x-col").dataset.col); });
+    board.querySelectorAll(".x-card").forEach(function (card, i) {
+      var t = card.querySelector(".x-card__title");
+      if (!builtinDel(card, "k:" + i, (t ? t.textContent : card.textContent).trim(), function () { counts(); })) wire(card, "k:" + i, card.closest(".x-col").dataset.col);
+    });
 
     function makeCard(item) {
       var card = el("li", "x-card"); card.dataset.order = item.order;
@@ -207,7 +234,11 @@
     root.querySelectorAll("ul.x-docs").forEach(function (ul, gi) {
       var title = ul.previousElementSibling && ul.previousElementSibling.previousElementSibling;
       var group = /Imprimir/.test(title ? title.textContent : "") ? "print" : "other";
-      ul.querySelectorAll(":scope > li").forEach(function (li) { wire(li, "d:" + i, group); i++; });
+      ul.querySelectorAll(":scope > li").forEach(function (li) {
+        var k = "d:" + i; i++;
+        var nm = li.querySelector(".x-docs__name");
+        if (!builtinDel(li, k, (nm ? nm.textContent : li.textContent).trim(), function () { progress(); })) wire(li, k, group);
+      });
       var listId = "docs" + gi;
       function makeItem(item) {
         var li = el("li"); var lab = el("label"); var box = el("input"); box.type = "checkbox";
@@ -232,6 +263,7 @@
     });
     progress();
   })();
+  restoreBtn();
 })();
 
 // ---------- Contactos ----------
@@ -244,6 +276,17 @@
   if (!root) return;
   root.querySelectorAll(":scope > div").forEach(function (box, gi) {
     var ul = box.querySelector("ul"); var listId = "contacts" + gi;
+    ul.querySelectorAll(":scope > li").forEach(function (li, ci) {
+      var k = "ct:" + gi + ":" + ci; var st = load();
+      if ((st.removed || {})[k]) { li.remove(); return; }
+      var nm = li.querySelector("strong"); var label = (nm ? nm.textContent : li.textContent).trim();
+      var del = el("button", "x-del", "×"); del.type = "button"; del.title = "Quitar"; del.setAttribute("aria-label", "Quitar " + label);
+      del.addEventListener("click", function () {
+        if (!confirm("¿Eliminar «" + label + "»?")) return;
+        store(function (S) { S.removed = S.removed || {}; S.removed[k] = true; }); li.remove();
+      });
+      li.appendChild(del);
+    });
     function makeItem(c) {
       var li = el("li"); var main = el("span");
       main.appendChild(el("strong", null, c.name));
