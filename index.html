@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Viaje a Smugglers Notch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="hark-trip.css" />
+    <style>
+      .x-pack { list-style: none; margin: 0; padding: 0; }
+      .x-pack li { border-bottom: 1px solid var(--stroke-secondary); }
+      .x-pack li:last-child { border-bottom: 0; }
+      .x-pack label { display: flex; align-items: center; gap: 12px; min-height: var(--tap); font: var(--type-body); color: var(--text-primary); cursor: pointer; }
+      .x-pack input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--fill-primary); cursor: pointer; }
+      .x-pack input:checked + span { text-decoration: line-through; color: var(--text-secondary); }
+      @media (max-width: 760px) {
+        #ruta .timeline .day__toggle { min-height: var(--tap); min-width: var(--tap); display: inline-flex; align-items: center; }
+      }
+      .x-progress { font: var(--type-label); color: var(--text-secondary); margin: 0 0 16px; }
+      .x-subhead { font: var(--type-heading); color: var(--text-primary); margin: 32px 0 4px; }
+      .x-subhead + .fineprint { margin: 0 0 12px; }
+      .x-docs-pair { margin-top: 32px; }
+      .x-docs-pair .x-subhead { margin-top: 0; }
+
+      .x-kanban { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+      .x-col { background: var(--fill-tertiary); border-radius: var(--r-l); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+      .x-col__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 4px; font: var(--type-label); color: var(--text-primary); }
+      .x-col__count { font: var(--type-small); color: var(--text-secondary); }
+      .x-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-height: var(--tap); }
+      .x-card { background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); border-radius: var(--r-m); padding: 8px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+      .x-card label { display: flex; align-items: center; gap: 10px; min-height: var(--tap); cursor: pointer; font: var(--type-label); color: var(--text-primary); }
+      .x-card input, .x-docs input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--fill-primary); cursor: pointer; }
+      .x-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+      .x-card__detail { font: var(--type-small); color: var(--text-secondary); margin: 0; }
+      .x-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; }
+      .x-card.is-checked .x-card__title { text-decoration: line-through; color: var(--text-secondary); }
+      @media (max-width: 760px) { .x-kanban { grid-template-columns: 1fr; } }
+
+      .x-docs { list-style: none; margin: 0; padding: 0; }
+      .x-docs li { border-bottom: 1px solid var(--stroke-secondary); }
+      .x-docs li:last-child { border-bottom: 0; }
+      .x-docs label { display: flex; align-items: center; gap: 12px; min-height: var(--tap); padding: 8px 0; cursor: pointer; }
+      .x-docs__name { flex: 1; min-width: 0; font: var(--type-body); color: var(--text-primary); }
+      .x-docs__name small { display: block; font: var(--type-small); color: var(--text-secondary); }
+      .x-docs input:checked ~ .x-docs__name { text-decoration: line-through; color: var(--text-secondary); }
+      .x-docs label > .chip, .x-docs label > .pill { flex: none; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <img class="hero__img" src="smuggs-hero.jpg" alt="Vista aérea del pueblo del resort Smugglers' Notch cubierto de nieve" />
+          <div class="hero__copy">
+            <p class="hero__eyebrow">Work and Travel · Benjamín Rojas Barahona · solo ida</p>
+            <h1>Valdivia → Smugglers' Notch</h1>
+            <p class="hero__sub">Todo el viaje puerta a puerta: horarios, rutas, papeles para cruzar dos fronteras y la maleta.</p>
+            <p class="hero__meta">10 al 12 dic 2026 · Santiago → Montreal → Burlington · 1 noche en Montreal</p>
+          </div>
+          <aside class="callout" aria-label="Próximo paso">
+            <p class="callout__head"><span class="hark-mark" data-size="16"></span> Próximo paso</p>
+            <p class="callout__lead">
+              <strong>Compra el pasaje Valdivia → Santiago para el jue 10 dic.</strong> Bus nocturno o vuelo: hay que estar en SCL el vie 11 a las 05:25. Luego pide el I-94 provisional (USD 30) hasta 7 días antes de cruzar el 12 dic.
+            </p>
+            <p class="fineprint">eTA de Canadá aprobada (número en el correo de aprobación).</p>
+            <div class="links">
+              <a class="btn" href="https://i94.cbp.dhs.gov" target="_blank" rel="noopener">I-94 en cbp.dhs.gov</a>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section" id="resumen" data-nav="Resumen">
+          <div class="head">
+            <h2>Tres tramos reservados; falta el último a Smuggs.</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Tramo</th>
+                  <th scope="col">Cuándo</th>
+                  <th scope="col">Reserva</th>
+                  <th scope="col">Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Air Canada AC53 <small>Santiago (SCL) → Montreal (YUL)</small></th>
+                  <td>Vie 11 dic · 08:25 → 17:30 <small>Sale hora Chile, llega hora Montreal (EST)</small></td>
+                  <td class="num">En tu correo de Air Canada</td>
+                  <td><span class="chip">Reservado</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Samesun Montreal Hostel <small>1586 Rue St-Hubert, Montréal QC</small></th>
+                  <td>Check-in vie 11 dic 3:00 pm <small>Check-out sáb 12 dic 11:00 am</small></td>
+                  <td class="num">En tu app de Airbnb <small>Airbnb · dormitorio mixto 8 camas con baño</small></td>
+                  <td><span class="chip">Confirmado</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Bus Greyhound <small>Gare d'autocars, 1717 Rue Berri → Burlington VT, Downtown Transit Center</small></th>
+                  <td>Sáb 12 dic · 08:00 → 10:55 <small>EST</small></td>
+                  <td class="num">En tu correo de Greyhound</td>
+                  <td><span class="chip">Reservado</span></td>
+                </tr>
+                <tr class="is-highlight">
+                  <th scope="row">Burlington → Smugglers' Notch Resort <small>4323 VT Route 108 South, Jeffersonville VT</small></th>
+                  <td>Sáb 12 dic · ~11:15 <small>Unas 32 millas, ~1 hora</small></td>
+                  <td class="muted">Taxi o shuttle privado <small>Burlington Taxi: USD 115 por 1–3 pasajeros. No hay bus público directo a Jeffersonville.</small></td>
+                  <td><span class="chip chip--solid">No reservado</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="callout" aria-label="Recomendación para el último tramo">
+            <p class="callout__head">Recomendación</p>
+            <p class="callout__lead">
+              <strong>Pregunta primero a Smuggs HR.</strong> Sam McDowell (smcdowell@smuggs.com) puede tener transporte para participantes J-1. Si no, comparte taxi con Lucas Benites, que también llega.
+            </p>
+            <a class="btn" data-hark-action="email-smuggs-hr">Escribir a Smuggs HR</a>
+            <a class="link" href="mailto:smcdowell@smuggs.com">smcdowell@smuggs.com</a>
+          </aside>
+        </section>
+
+        <section class="section" id="ruta" data-nav="Ruta">
+          <div class="head">
+            <h2>Ruta hora por hora, de Valdivia a la nieve.</h2>
+            <p class="head__sub">Horas de Chile en Santiago; hora de Montreal (EST) desde la llegada.</p>
+          </div>
+          <ol class="timeline">
+            <li>
+              <div class="day__when">
+                <p class="timeline__when">Jue 10 dic</p>
+                <p class="day__theme">Valdivia → Santiago</p>
+              </div>
+              <div class="timeline__what">
+                <ol class="plans">
+                  <li class="plan">
+                    <span class="plan__time">Noche</span>
+                    <p><span class="plan__what">Traslado propio a Santiago</span><span class="plan__note">El jueves o en la madrugada del 11. Hay que estar en SCL a más tardar ~05:25, 3 horas antes del vuelo.</span></p>
+                    <span class="pill">Por definir</span>
+                  </li>
+                </ol>
+              </div>
+            </li>
+            <li>
+              <div class="day__when">
+                <p class="timeline__when">Vie 11 dic</p>
+                <p class="day__theme">Santiago → Montreal</p>
+              </div>
+              <div class="timeline__what">
+                <ol class="plans">
+                  <li class="plan">
+                    <span class="plan__time">05:25</span>
+                    <p><span class="plan__what">Llegar a SCL</span><span class="plan__note">Check-in de Air Canada y entrega de maleta.</span></p>
+                  </li>
+                  <li class="plan">
+                    <span class="plan__time">08:25</span>
+                    <p><span class="plan__what">Despega AC53</span><span class="plan__note">Hora Chile.</span></p>
+                  </li>
+                  <li class="plan">
+                    <span class="plan__time">17:30</span>
+                    <p><span class="plan__what">Llegada a YUL, Montreal</span><span class="plan__note">Migración de Canadá con pasaporte y eTA.</span></p>
+                  </li>
+                  <li class="plan">
+                    <span class="plan__time">Después</span>
+                    <p><span class="plan__what">Bus STM 747 a Berri-UQAM</span><span class="plan__fact">CAD 11.25</span><span class="plan__fact">45–70 min</span><span class="plan__note">Desde la puerta 28 de llegadas internacionales, ruta larga hasta René-Lévesque / Berri. La tarifa es un pase de 24 h: cómpralo en las máquinas o el mesón STM junto a la puerta 28 (efectivo, débito o crédito) o en la app Chrono. En el bus, solo monedas exactas.</span></p>
+                    <span class="pill">Monedas exactas</span>
+                  </li>
+                  <li class="plan">
+                    <span class="plan__time">~19:00</span>
+                    <p><span class="plan__what">Caminar al hostel</span><span class="plan__note">Unos minutos hasta 1586 Rue St-Hubert. El check-in es desde las 3 pm, así que llegar entre 19:00 y 20:00 está bien.</span></p>
+                  </li>
+                </ol>
+              </div>
+            </li>
+            <li>
+              <div class="day__when">
+                <p class="timeline__when">Sáb 12 dic</p>
+                <p class="day__theme">Montreal → Smugglers' Notch</p>
+              </div>
+              <div class="timeline__what">
+                <ol class="plans">
+                  <li class="plan">
+                    <span class="plan__time">~07:15</span>
+                    <p><span class="plan__what">Check-out y caminar al terminal</span><span class="plan__note">La recepción abre 24 h (límite 11 am). Gare d'autocars, 1717 Rue Berri, a minutos del hostel. Llega 45–60 min antes por el cruce fronterizo.</span></p>
+                  </li>
+                  <li class="plan">
+                    <span class="plan__time">08:00</span>
+                    <p><span class="plan__what">Sale el Greyhound</span></p>
+                  </li>
+                  <li class="plan">
+                    <span class="plan__time">En ruta</span>
+                    <p><span class="plan__what">Frontera de EE.UU., control CBP</span><span class="plan__note">Todos bajan del bus con todo su equipaje. Presenta pasaporte con visa J-1, DS-2019, recibo SEVIS I-901 y la carta u oferta de trabajo de Sodexo. Pide que el I-94 quede como J-1.</span></p>
+                    <span class="pill">Papeles a mano</span>
+                  </li>
+                  <li class="plan">
+                    <span class="plan__time">10:55</span>
+                    <p><span class="plan__what">Llegada a Burlington Downtown Transit Center</span></p>
+                  </li>
+                  <li class="plan">
+                    <span class="plan__time">~11:15</span>
+                    <p><span class="plan__what">Traslado a Smugglers' Notch</span><span class="plan__fact">~1 h</span></p>
+                    <span class="pill">Por reservar</span>
+                  </li>
+                  <li class="plan">
+                    <span class="plan__time">Mediodía</span>
+                    <p><span class="plan__what">Llegada al resort</span><span class="plan__note">Contacta a Smuggs HR para la vivienda.</span></p>
+                  </li>
+                </ol>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="clima" data-nav="Clima">
+          <div class="head">
+            <h2>Llega abrigado desde el avión: todo está bajo cero.</h2>
+            <p class="head__sub">Jeffersonville y Smuggs en diciembre. Montreal también bajo cero.</p>
+          </div>
+          <section class="stats">
+            <div class="stat"><span class="stat__fig">−2 °C</span><span class="stat__label">Máxima promedio</span></div>
+            <div class="stat"><span class="stat__fig">−12 °C</span><span class="stat__label">Mínima promedio</span></div>
+            <div class="stat"><span class="stat__fig">80 cm</span><span class="stat__label">Nieve en el mes</span></div>
+          </section>
+          <p class="fineprint">Valores aproximados, normales 1991–2020.</p>
+        </section>
+
+        <section class="section" id="maleta" data-nav="Maleta">
+          <div class="head">
+            <h2>La maleta, para marcar mientras la armas.</h2>
+            <p class="head__sub">Revisa la franquicia de equipaje de tu tarifa Air Canada antes de empezar.</p>
+          </div>
+          <p class="x-progress" id="pack-progress" aria-live="polite"></p>
+          <div class="cards" id="pack">
+            <div>
+              <h3>Ropa de invierno</h3>
+              <ul class="x-pack">
+                <li><label><input type="checkbox" /><span>Parka impermeable de invierno</span></label></li>
+                <li><label><input type="checkbox" /><span>Capa intermedia (polar o plumón)</span></label></li>
+                <li><label><input type="checkbox" /><span>2–3 sets de primera capa térmica (camiseta y pantalón)</span></label></li>
+                <li><label><input type="checkbox" /><span>Gorro</span></label></li>
+                <li><label><input type="checkbox" /><span>Guantes impermeables</span></label></li>
+                <li><label><input type="checkbox" /><span>Cuello o bufanda</span></label></li>
+                <li><label><input type="checkbox" /><span>Botas de invierno impermeables con buena suela</span></label></li>
+                <li><label><input type="checkbox" /><span>6–8 pares de calcetines de lana</span></label></li>
+                <li><label><input type="checkbox" /><span>Pantalón impermeable o de nieve</span></label></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Ropa diaria</h3>
+              <ul class="x-pack">
+                <li><label><input type="checkbox" /><span>Jeans o pantalones x3</span></label></li>
+                <li><label><input type="checkbox" /><span>Poleras x5–7</span></label></li>
+                <li><label><input type="checkbox" /><span>Polerones x2</span></label></li>
+                <li><label><input type="checkbox" /><span>Ropa interior para 7–10 días</span></label></li>
+                <li><label><input type="checkbox" /><span>Pijama</span></label></li>
+                <li><label><input type="checkbox" /><span>Zapatillas para interior o trabajo</span></label></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Trabajo</h3>
+              <p class="quote">Concesiones de comida: revisa lo que pide Sodexo.</p>
+              <ul class="x-pack">
+                <li><label><input type="checkbox" /><span>Zapatos de trabajo negros antideslizantes</span></label></li>
+                <li><label><input type="checkbox" /><span>Pantalón negro</span></label></li>
+                <li><label><input type="checkbox" /><span>Cinturón</span></label></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Aseo</h3>
+              <ul class="x-pack">
+                <li><label><input type="checkbox" /><span>Cepillo y pasta</span></label></li>
+                <li><label><input type="checkbox" /><span>Desodorante</span></label></li>
+                <li><label><input type="checkbox" /><span>Shampoo tamaño viaje (líquidos de mano máx. 100 ml)</span></label></li>
+                <li><label><input type="checkbox" /><span>Crema humectante y bálsamo labial (frío seco)</span></label></li>
+                <li><label><input type="checkbox" /><span>Medicamentos con receta</span></label></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Tecnología</h3>
+              <ul class="x-pack">
+                <li><label><input type="checkbox" /><span>Teléfono y cargador</span></label></li>
+                <li><label><input type="checkbox" /><span>Adaptador de enchufe tipo A/B (EE.UU. y Canadá)</span></label></li>
+                <li><label><input type="checkbox" /><span>Power bank</span></label></li>
+                <li><label><input type="checkbox" /><span>Notebook y cargador</span></label></li>
+                <li><label><input type="checkbox" /><span>Audífonos</span></label></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Dinero</h3>
+              <ul class="x-pack">
+                <li><label><input type="checkbox" /><span>Tarjeta débito o crédito habilitada para el extranjero</span></label></li>
+                <li><label><input type="checkbox" /><span>Algo de efectivo CAD y USD</span></label></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Equipaje de mano</h3>
+              <ul class="x-pack">
+                <li><label><input type="checkbox" /><span>Todos los papeles de la sección Documentos</span></label></li>
+                <li><label><input type="checkbox" /><span>Cambio de ropa</span></label></li>
+                <li><label><input type="checkbox" /><span>Chaqueta abrigada a mano para salir del aeropuerto</span></label></li>
+                <li><label><input type="checkbox" /><span>Snack</span></label></li>
+                <li><label><input type="checkbox" /><span>Botella vacía</span></label></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="pendientes" data-nav="Pendientes">
+          <div class="head">
+            <p class="head__eyebrow">Por urgencia · al dom 6 dic 2026</p>
+            <h2>Pendientes: lo próximo arriba, lo hecho a la derecha.</h2>
+            <p class="head__sub">Marca una tarjeta y pasa a «Hecho»; desmárcala y vuelve a su lugar. Las marcas se borran al recargar.</p>
+          </div>
+          <div class="x-kanban" id="kanban">
+            <div class="x-col" data-col="todo">
+              <h3 class="x-col__head">Por hacer <span class="x-col__count"></span></h3>
+              <ul class="x-cards">
+                <li class="x-card" data-order="7">
+                  <label><input type="checkbox" /><span class="x-card__title">Reservar traslado Burlington → resort</span></label>
+                  <p class="x-card__meta"><span class="chip">Para el sáb 12 dic</span></p>
+                  <p class="x-card__detail">Burlington Taxi 802-448-2038, unos US$115; ve si lo compartes con Lucas.</p>
+                  <p class="x-card__actions"><a class="btn" data-hark-action="book-transfer">Reservar con Hark</a></p>
+                </li>
+                <li class="x-card" data-order="8">
+                  <label><input type="checkbox" /><span class="x-card__title">Avisar llegada a Sam McDowell</span></label>
+                  <p class="x-card__meta"><span class="chip">Antes de viajar</span></p>
+                  <p class="x-card__detail">Sáb 12: Greyhound a Burlington 10:55, al resort cerca del mediodía · smcdowell@smuggs.com</p>
+                  <p class="x-card__actions"><a class="btn" data-hark-action="email-smuggs-hr">Escribir con Hark</a></p>
+                </li>
+                <li class="x-card" data-order="9">
+                  <label><input type="checkbox" /><span class="x-card__title">Imprimir los documentos</span></label>
+                  <p class="x-card__meta"><span class="chip">Antes de viajar</span></p>
+                  <p class="x-card__detail">La lista está en <a class="link" href="#documentos">Documentos</a>.</p>
+                </li>
+              </ul>
+            </div>
+            <div class="x-col" data-col="week">
+              <h3 class="x-col__head">Esta semana / con fecha <span class="x-col__count"></span></h3>
+              <ul class="x-cards">
+                <li class="x-card" data-order="1">
+                  <label><input type="checkbox" /><span class="x-card__title">Confirmar hora del doctor</span></label>
+                  <p class="x-card__meta"><span class="chip chip--solid">mié 9 dic 10:00</span><span class="pill">fuera del PC</span></p>
+                  <p class="x-card__detail">Pídele las recetas y la carta en inglés para tus remedios.</p>
+                </li>
+                <li class="x-card" data-order="2">
+                  <label><input type="checkbox" /><span class="x-card__title">Comprar pasaje Valdivia → Santiago</span></label>
+                  <p class="x-card__meta"><span class="chip chip--solid">jue 10 dic</span></p>
+                  <p class="x-card__detail">Bus nocturno o vuelo el jueves; estar en SCL el vie 11 a las 05:25.</p>
+                </li>
+                <li class="x-card" data-order="3">
+                  <label><input type="checkbox" /><span class="x-card__title">Check-in online Air Canada</span></label>
+                  <p class="x-card__meta"><span class="chip chip--solid">jue 10 dic 08:25</span></p>
+                  <p class="x-card__detail">Se abre desde las 08:25; ahí cargas el pasaporte y la eTA.</p>
+                </li>
+                <li class="x-card" data-order="4">
+                  <label><input type="checkbox" /><span class="x-card__title">Pedir el I-94 online</span></label>
+                  <p class="x-card__meta"><span class="chip chip--solid">antes del sáb 12 dic</span></p>
+                  <p class="x-card__detail">USD 30, ya se puede pedir; te ahorra fila en la frontera · <a class="link" href="https://i94.cbp.dhs.gov" target="_blank" rel="noopener">i94.cbp.dhs.gov</a></p>
+                </li>
+                <li class="x-card" data-order="5">
+                  <label><input type="checkbox" /><span class="x-card__title">Pedir el Social Security Number</span></label>
+                  <p class="x-card__meta"><span class="chip">~10 días tras entrar</span><span class="pill">fuera del PC</span></p>
+                  <p class="x-card__detail">En persona en una oficina de la SSA, después del check-in con CIEE; lleva pasaporte con visa, I-94, DS-2019 y la oferta de trabajo. La tarjeta llega por correo en unas 2 semanas.</p>
+                </li>
+                <li class="x-card" data-order="6">
+                  <label><input type="checkbox" /><span class="x-card__title">Avisar a CIEE tu dirección</span></label>
+                  <p class="x-card__meta"><span class="chip">antes del 3 ene 2027</span></p>
+                  <p class="x-card__detail">La dirección en EE.UU., después de llegar; si no, cancelan el programa.</p>
+                </li>
+              </ul>
+            </div>
+            <div class="x-col" data-col="done">
+              <h3 class="x-col__head">Hecho <span class="x-col__count"></span></h3>
+              <ul class="x-cards">
+                <li class="x-card is-checked" data-order="10">
+                  <label><input type="checkbox" checked /><span class="x-card__title">eTA de Canadá aprobada</span></label>
+                  <p class="x-card__meta"><span class="chip">aprobada 6 dic</span></p>
+                  <p class="x-card__detail">Válida hasta 2031 y ligada a tu pasaporte; ten el correo de aprobación a mano, no se imprime nada.</p>
+                </li>
+                <li class="x-card is-checked" data-order="11">
+                  <label><input type="checkbox" checked /><span class="x-card__title">Onboarding Sodexo en DocuSign</span></label>
+                  <p class="x-card__meta"><span class="chip">completado 6 dic</span></p>
+                  <p class="x-card__detail">Enviado por Nora McGarty el 27 nov: pasaporte, visa J-1, DS-2019 y «Tax Information Form for Nonresident Aliens» (exención FICA).</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="documentos" data-nav="Documentos">
+          <div class="head">
+            <h2>Documentos: qué imprimir y qué llevar en el celular</h2>
+            <p class="head__sub">Todavía no hay nada impreso.</p>
+          </div>
+
+          <p class="x-progress" id="docs-progress" aria-live="polite"></p>
+          <div id="docs">
+            <h3 class="x-subhead">Llevar en la mano (original)</h3>
+            <p class="fineprint">En la mochila de mano, nunca en la maleta despachada. Se muestra en ambas fronteras.</p>
+            <ul class="x-docs">
+              <li><label><input type="checkbox" /><span class="x-docs__name">Pasaporte con visa J-1<small>Vigente al menos 6 meses más · para Canadá y EE.UU.</small></span><span class="pill">Tengo</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Efectivo<small>Monedas CAD para el bus 747 y USD para el taxi</small></span><span class="chip">Falta</span></label></li>
+            </ul>
+
+            <h3 class="x-subhead">Imprimir</h3>
+            <p class="fineprint">Todavía no hay nada impreso. En una carpeta en la mochila de mano.</p>
+            <ul class="x-docs">
+              <li><label><input type="checkbox" /><span class="x-docs__name">DS-2019 original, firmado<small>CIEE · imprimir y firmar (Benjamín) · para el control CBP</small></span><span class="chip chip--solid">Falta imprimir</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Recibo de pago SEVIS I-901<small>Con tu número de confirmación · para el control CBP</small></span><span class="chip">Falta imprimir</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Oferta Sodexo Live! y colocación CIEE<small>Participant Returning Offer · «Placement Completed» · Food &amp; Beverage assistant, US$15.50/h con propinas, 40 h/semana mín., 14 dic 2026 – 1 abr 2027, housing sí · contacto Troy Bellot, troy.bellot@sodexo.com</small></span><span class="chip">Falta imprimir</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Tarjeta o certificado del seguro CIEE<small>Aetna · con tu número de miembro · cubre 9 dic 2026 – 5 may 2027</small></span><span class="chip">Falta imprimir</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Itinerario Air Canada AC53<small>Con tu código de reserva · Air Canada pide llevarlo al check-in</small></span><span class="chip">Falta imprimir</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Pasaje Greyhound<small>Montréal → Burlington, sáb 12 dic 08:00</small></span><span class="chip">Falta imprimir</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Recetas y carta del médico en inglés<small>Para tus remedios · se piden al doctor el mié 9 dic</small></span><span class="chip">Falta imprimir</span></label></li>
+            </ul>
+
+            <h3 class="x-subhead">En el celular</h3>
+            <p class="fineprint">Y respaldado en Google Drive.</p>
+            <ul class="x-docs">
+              <li><label><input type="checkbox" /><span class="x-docs__name">PDF de todo lo impreso</span><span class="chip">Falta</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Confirmación del I-94<small>USD 30 · al entrar, verifica que diga J-1 y «D/S»</small></span><span class="chip">Falta</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Tarjeta de embarque Air Canada<small>Sale del check-in online del jue 10</small></span><span class="chip">Falta</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Reserva Samesun Montreal<small>Confirmación en tu app de Airbnb</small></span><span class="pill">Tengo</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Troy Bellot, Sodexo<small>Oficina <a class="link" href="tel:+18026441014">802-644-1014</a> · móvil <a class="link" href="tel:+16143236381">614-323-6381</a></small></span><span class="pill">Tengo</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Nora McGarty, RRHH Sodexo<small><a class="link" href="mailto:Nora.Mcgarty@sodexo.com">Nora.Mcgarty@sodexo.com</a></small></span><span class="pill">Tengo</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">CIEE 24/7<small><a class="link" href="tel:+12075534000">207-553-4000</a></small></span><span class="pill">Tengo</span></label></li>
+              <li><label><input type="checkbox" /><span class="x-docs__name">Seguro CIEE<small><a class="link" href="tel:+18882686245">1-888-268-6245</a></small></span><span class="pill">Tengo</span></label></li>
+            </ul>
+
+            <h3 class="x-subhead">Ya listo / no hace falta llevar</h3>
+            <p class="fineprint">Nada que imprimir ni mostrar.</p>
+            <ul class="x-docs">
+              <li><label><input type="checkbox" checked /><span class="x-docs__name">eTA de Canadá<small>Válida hasta dic 2031 · ligada a tu pasaporte · correo de aprobación a mano</small></span><span class="pill">Aprobado</span></label></li>
+              <li><label><input type="checkbox" checked /><span class="x-docs__name">Comprobante de pago de la visa<small>Solo era para la entrevista</small></span><span class="pill">No hace falta</span></label></li>
+              <li><label><input type="checkbox" checked /><span class="x-docs__name">Instrucciones de la cita consular<small>Solo eran para la entrevista</small></span><span class="pill">No hace falta</span></label></li>
+              <li><label><input type="checkbox" checked /><span class="x-docs__name">Confirmación DS-160<small>Solo era para la entrevista</small></span><span class="pill">No hace falta</span></label></li>
+            </ul>
+          </div>
+
+          <div class="x-docs-pair">
+            <div class="breakdown">
+              <h3 class="x-subhead">Equipaje Air Canada</h3>
+              <dl>
+                <div class="row"><dt>1.ª maleta despachada <small>23 kg</small></dt><dd>Incluida</dd></div>
+                <div class="row"><dt>2.ª maleta despachada</dt><dd>US$120</dd></div>
+                <div class="row"><dt>Equipaje de mano</dt><dd>55×40×23 cm</dd></div>
+                <div class="row"><dt>Artículo personal</dt><dd>43×33×16 cm</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="contactos" data-nav="Contactos">
+          <div class="head">
+            <h2>Contactos útiles en el camino.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Montreal</h3>
+              <ul>
+                <li>Samesun Montreal Hostel: <a class="link" href="tel:+15148163314">+1 514 816 3314</a> · <a class="link" href="tel:+15148435739">+1 514-843-5739</a></li>
+                <li>STM, bus 747: <a class="link" href="tel:+15147864636">514 786-4636</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Vermont</h3>
+              <ul>
+                <li>Burlington Taxi: <a class="link" href="tel:+18024482038">802-448-2038</a></li>
+                <li>Smuggs HR, Sam McDowell: <a class="link" href="mailto:smcdowell@smuggs.com">smcdowell@smuggs.com</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Trabajo</h3>
+              <ul>
+                <li>Sodexo, Troy Bellot: <a class="link" href="mailto:troy.bellot@sodexo.com">troy.bellot@sodexo.com</a></li>
+                <li>Lucas Benites también llega: opción para compartir taxi</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>Página privada por defecto; Benjamín puede hacerla compartible. Horarios según las reservas de Air Canada, Airbnb y Greyhound.</p>
+        <nav aria-label="Volver a las secciones" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"
+          ><span class="hark-mark"></span><span>built by hark</span></a
+        >
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var boxes = document.querySelectorAll("#pack input[type=checkbox]");
+        var out = document.getElementById("pack-progress");
+        var key = "smuggs-maleta";
+        var saved = [];
+        try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+        function update() {
+          var done = [];
+          boxes.forEach(function (b, i) { if (b.checked) done.push(i); });
+          out.textContent = done.length + " de " + boxes.length + " listos";
+          try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {}
+        }
+        boxes.forEach(function (b, i) {
+          b.checked = saved.indexOf(i) !== -1;
+          b.addEventListener("change", update);
+        });
+        update();
+      })();
+
+      (function () {
+        var board = document.getElementById("kanban");
+        var lists = {};
+        board.querySelectorAll(".x-col").forEach(function (col) {
+          lists[col.dataset.col] = col.querySelector(".x-cards");
+        });
+        function counts() {
+          board.querySelectorAll(".x-col").forEach(function (col) {
+            col.querySelector(".x-col__count").textContent = col.querySelectorAll(".x-card").length;
+          });
+        }
+        function place(card, list) {
+          var order = +card.dataset.order;
+          var next = Array.prototype.find.call(list.children, function (c) { return +c.dataset.order > order; });
+          list.insertBefore(card, next || null);
+        }
+        var kKey = "smuggs-kanban", kSaved = [];
+        try { kSaved = JSON.parse(localStorage.getItem(kKey) || "[]"); } catch (e) {}
+        var cards = board.querySelectorAll(".x-card");
+        function kSave() {
+          var done = [];
+          cards.forEach(function (c, i) { if (c.querySelector("input").checked) done.push(i); });
+          try { localStorage.setItem(kKey, JSON.stringify(done)); } catch (e) {}
+        }
+        cards.forEach(function (card, i) {
+          var home = card.closest(".x-col").dataset.col;
+          var box = card.querySelector("input");
+          function apply() {
+            card.classList.toggle("is-checked", box.checked);
+            if (home !== "done") place(card, box.checked ? lists.done : lists[home]);
+          }
+          if (kSaved.indexOf(i) !== -1) { box.checked = true; apply(); }
+          box.addEventListener("change", function () {
+            apply(); counts(); kSave();
+            box.focus();
+          });
+        });
+        counts();
+
+        var docs = document.querySelectorAll("#docs input[type=checkbox]");
+        var out = document.getElementById("docs-progress");
+        var dKey = "smuggs-docs", dSaved = [];
+        try { dSaved = JSON.parse(localStorage.getItem(dKey) || "[]"); } catch (e) {}
+        function docsUpdate() {
+          var n = 0, done = [];
+          docs.forEach(function (b, i) { if (b.checked) { n++; done.push(i); } });
+          out.textContent = n + " de " + docs.length + " listos";
+          try { localStorage.setItem(dKey, JSON.stringify(done)); } catch (e) {}
+        }
+        docs.forEach(function (b, i) { b.checked = dSaved.indexOf(i) !== -1; b.addEventListener("change", docsUpdate); });
+        docsUpdate();
+      })();
+    </script>
+  </body>
+</html>
