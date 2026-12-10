@@ -163,9 +163,11 @@
       apply();
       box.addEventListener("change", function () { apply(); counts(); S.checked[key] = box.checked; save(); box.focus(); });
     }
-    board.querySelectorAll(".x-card").forEach(function (card, i) {
+    var ki = 0;
+    board.querySelectorAll(".x-card").forEach(function (card) {
       var t = card.querySelector(".x-card__title");
-      if (!builtinDel(card, "k:" + i, (t ? t.textContent : card.textContent).trim(), function () { counts(); })) wire(card, "k:" + i, card.closest(".x-col").dataset.col);
+      var key = card.dataset.key || ("k:" + ki++);
+      if (!builtinDel(card, key, (t ? t.textContent : card.textContent).trim(), function () { counts(); })) wire(card, key, card.closest(".x-col").dataset.col);
     });
 
     function makeCard(item) {
