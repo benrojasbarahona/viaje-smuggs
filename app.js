@@ -235,7 +235,7 @@
       var title = ul.previousElementSibling && ul.previousElementSibling.previousElementSibling;
       var group = /Imprimir/.test(title ? title.textContent : "") ? "print" : "other";
       ul.querySelectorAll(":scope > li").forEach(function (li) {
-        var k = "d:" + i; i++;
+        var k = li.dataset.key || ("d:" + i); i++;
         var nm = li.querySelector(".x-docs__name");
         if (!builtinDel(li, k, (nm ? nm.textContent : li.textContent).trim(), function () { progress(); })) wire(li, k, group);
       });
